@@ -4,7 +4,8 @@
 
 Demostrar que un algoritmo de ordenación es correcto exige probar dos propiedades:
 1. Que la salida está **ordenada** (`Sorted (insertionSort xs)`).
-2. Que preserva invariantes como la **longitud** (`(insertionSort xs).length = xs.length`).
+2. Que la salida es una **permutación** de la entrada: conserva elementos y multiplicidades.
+   Conservar solo la longitud no basta: devolver ceros también conservaría la longitud.
 
 En este módulo definimos inductivamente el predicado `Sorted` y demostramos formalmente
 que `insertionSort` siempre devuelve una lista ordenada para cualquier entrada `xs : List Nat`.
@@ -91,5 +92,31 @@ theorem sorted_insertionSort (xs : List Nat) : Sorted (insertionSort xs) := by
   induction xs with
   | nil          => exact Sorted.nil
   | cons x xs ih => exact sorted_orderedInsert x (insertionSort xs) ih
+
+/-! ## 3. Conservación de los Elementos y Corrección Completa -/
+
+/-- Insertar `x` solo cambia el orden de `x :: xs`. -/
+theorem perm_orderedInsert (x : Nat) (xs : List Nat) :
+    List.Perm (orderedInsert x xs) (x :: xs) := by
+  induction xs with
+  | nil => exact List.Perm.refl _
+  | cons y ys ih =>
+    dsimp [orderedInsert]
+    split
+    · exact List.Perm.refl _
+    · exact (List.Perm.cons y ih).trans (List.Perm.swap x y ys)
+
+/-- La ordenación conserva todos los valores, incluidos los repetidos. -/
+theorem perm_insertionSort (xs : List Nat) :
+    List.Perm (insertionSort xs) xs := by
+  induction xs with
+  | nil => exact List.Perm.nil
+  | cons x xs ih =>
+    exact (perm_orderedInsert x (insertionSort xs)).trans (List.Perm.cons x ih)
+
+/-- Especificación completa: salida ordenada y con los mismos elementos. -/
+theorem insertionSort_correct (xs : List Nat) :
+    Sorted (insertionSort xs) ∧ List.Perm (insertionSort xs) xs :=
+  ⟨sorted_insertionSort xs, perm_insertionSort xs⟩
 
 end LeanTT.M18

@@ -220,6 +220,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Lean 4 / Lake build artifacts
-/.lake/
+**/.lake/
 /lake-packages/
 .DS_Store

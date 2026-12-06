@@ -1,4 +1,5 @@
 /-!
+Plantilla sin respuestas: `practica/E02_WorkoutInductiveFamiliesAndEquality.lean`.
 # Taller de Ejercicios 02: Familias Inductivas Indexadas, Transporte (`Eq.rec`) y Vectores
 Soluciones comentadas disponibles en: `LeanTT/Solutions/S02_WorkoutInductiveFamiliesAndEquality.lean`
 

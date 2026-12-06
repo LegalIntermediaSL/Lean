@@ -6,6 +6,7 @@ import LeanTT.M66_ReversibleAndQuantumGateLogic
 import LeanTT.M69_VerifiedHardwareAdderAndALU
 
 /-!
+Plantilla sin respuestas: `practica/E05_WorkoutQTTPostQuantumAndHardware.lean`.
 # Taller de Ejercicios 05: QTT, Criptografía Post-Cuántica LWE, Redes Neuronales ReLU, CRDTs y Hardware
 Soluciones comentadas disponibles en: `LeanTT/Solutions/S05_WorkoutQTTPostQuantumAndHardware.lean`
 

@@ -5,6 +5,7 @@ import LeanTT.M77_PauliCliffordAlgebraAndUnitarity
 import LeanTT.M80_VerifiedQuantumCircuitCompilerAndStabilizers
 
 /-!
+Plantilla sin respuestas: `practica/E06_WorkoutPhysicsAndQuantumMechanics.lean`.
 # Taller de Ejercicios 06: Física Matemática, Mecánica Lagrangiana, Relatividad Especial y Computación Cuántica
 Soluciones comentadas y teoremas adicionales en: `LeanTT/Solutions/S06_WorkoutPhysicsAndQuantumMechanics.lean`
 

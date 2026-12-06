@@ -2,11 +2,8 @@
 # Taller de Ejercicios 01: Cálculo Lambda, Tipos Dependientes y Lógica Constructiva
  Soluciones completas disponibles en: `LeanTT/Solutions/S01_WorkoutLambdaAndLogic.lean`
 
-Cada ejercicio está planteado y resuelto paso a paso con pistas graduales.
-Para practicar por tu cuenta en VS Code:
-1. Reemplaza el cuerpo de la demostración después de `:=` por `by sorry` (o `_`).
-2. Coloca el cursor sobre el hueco y observa la meta en el **Lean Infoview**.
-3. Usa las pistas para reconstruir la demostración tú mismo.
+Esta versión contiene ejemplos resueltos. Para practicar sin ver las respuestas,
+abre `practica/E01_WorkoutLambdaAndLogic.lean` y consulta las pistas de `practica/README.md`.
 -/
 
 namespace LeanTT.Exercises.E01

@@ -4,6 +4,7 @@ import LeanTT.M42_FiatShamirAndSigmaProtocols
 import LeanTT.M43_AuthorizationPolicyEngineCedar
 
 /-!
+Plantilla sin respuestas: `practica/E03_WorkoutVerificationAndCryptography.lean`.
 # Taller de Ejercicios 03: Verificación de Sistemas, Polinomios Computables y Criptografía ZK
 Soluciones comentadas disponibles en: `LeanTT/Solutions/S03_WorkoutVerificationAndCryptography.lean`
 

@@ -1,5 +1,7 @@
 -- Bloque I: Fundamentos del Cálculo Lambda, Tipos Dependientes y Lógica (M01 - M07, M13)
 import LeanTT.M01_LambdaCalculus
+import demostraciones_matematicas.SumaImpares
+import LeanTT.Solutions.S00_Fundamentos
 import LeanTT.M02_DependentTypes
 import LeanTT.M03_UniversesAndProp
 import LeanTT.M04_CurryHoward

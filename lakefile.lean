@@ -8,7 +8,8 @@ package «LeanTT» where
 
 @[default_target]
 lean_lib «LeanTT» where
-  -- Compila LeanTT.lean, los 70 módulos LeanTT/M01..M70 y los 5 talleres Exercises/Solutions
+  -- Compila los 81 módulos, los talleres resueltos y las demostraciones matemáticas.
+  -- Las plantillas con huecos de practica/ se trabajan de forma independiente.
 
 @[default_target]
 lean_exe «leantt» where

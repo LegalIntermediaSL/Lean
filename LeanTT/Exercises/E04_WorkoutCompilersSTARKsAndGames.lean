@@ -5,6 +5,7 @@ import LeanTT.M56_GameTheoryNashEquilibriumAndVCG
 import LeanTT.M59_SymbolicExecutionAndWP
 
 /-!
+Plantilla sin respuestas: `practica/E04_WorkoutCompilersSTARKsAndGames.lean`.
 # Taller de Ejercicios 04: Compilación CPS, Lógica Temporal LTL, STARKs/FRI, Teoría de Juegos y `wp`
 Soluciones detalladas disponibles en: `LeanTT/Solutions/S04_WorkoutCompilersSTARKsAndGames.lean`
 
