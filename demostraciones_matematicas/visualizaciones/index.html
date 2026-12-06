@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora la geometría de una prueba por inducción, sus estados reales en Lean y técnicas para entender demostraciones.">
+  <title>Ver una demostración · Lean</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="datos.js"></script>
+  <script defer src="visualizador.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="../../index.html#/demostraciones_matematicas/README"><span class="brand-symbol">∀</span> LEAN <span class="brand-divider">/</span> LABORATORIO DE PRUEBAS</a>
+    <a href="../../index.html#/demostraciones_matematicas/tecnicas_para_entender_pruebas">Guía de lectura ↗</a>
+  </header>
+  <main id="contenido">
+    <section class="intro">
+      <p class="eyebrow">DEMOSTRACIÓN 01 · INDUCCIÓN SOBRE LOS NATURALES</p>
+      <h1>Un impar más.<br><em>Un cuadrado nuevo.</em></h1>
+      <p class="lede">Entiende por qué 1 + 3 + 5 + … forma un cuadrado. Después, sigue cómo Lean convierte esa idea en una demostración.</p>
+      <div class="theorem"><span>EL ENUNCIADO</span><strong>1 + 3 + … + (2n − 1) = n²</strong><small>Para todo n natural; si n = 0, la suma es vacía.</small></div>
+    </section>
+
+    <nav class="views" aria-label="Formas de explorar la demostración">
+      <button type="button" data-view="geometria" aria-pressed="true" aria-controls="geometria"><span>01</span> Ver la idea</button>
+      <button type="button" data-view="prueba" aria-pressed="false" aria-controls="prueba"><span>02</span> Seguir la prueba</button>
+      <button type="button" data-view="tecnicas" aria-pressed="false" aria-controls="tecnicas"><span>03</span> Aprender a leer</button>
+    </nav>
+
+    <section id="geometria" class="view" aria-labelledby="geometry-title">
+      <div class="section-heading"><div><p class="eyebrow">DE n A n + 1</p><h2 id="geometry-title">El siguiente impar cabe en una esquina.</h2></div><p>Añade una fila y una columna. La esquina se cuenta una sola vez.</p></div>
+      <div class="geometry-layout">
+        <div class="drawing-card">
+          <div class="drawing-header"><span>CONSTRUCCIÓN GEOMÉTRICA</span><span id="square-label"></span></div>
+          <svg id="square" viewBox="0 0 480 440" role="img" aria-labelledby="square-title square-description"><title id="square-title">Cuadrado construido con capas impares</title><desc id="square-description"></desc></svg>
+          <div class="legend"><span><i class="old-color"></i> Cuadrado anterior</span><span><i class="new-color"></i> Capa nueva, con borde discontinuo</span></div>
+        </div>
+        <div class="controls-card">
+          <p class="eyebrow">EXPLORA UN EJEMPLO</p>
+          <label class="range-label" for="size">Lado del cuadrado anterior <output id="size-value" for="size">4</output></label>
+          <input id="size" type="range" min="0" max="12" value="4" step="1">
+          <div class="range-extremes"><span>0 · suma vacía</span><span>12</span></div>
+          <label class="check-label"><input id="next-layer" type="checkbox" checked> Mostrar el siguiente impar</label>
+          <div id="arithmetic" class="arithmetic" aria-live="polite"></div>
+          <p id="layer-explanation" class="muted"></p>
+          <button type="button" id="add-layer" class="primary">Añadir capa y continuar →</button>
+          <button type="button" class="text-button" data-open="prueba">¿Cómo demuestra esto Lean? →</button>
+        </div>
+      </div>
+      <p class="reading-note"><strong>Del dibujo al argumento.</strong> Cada capa añade 2n + 1 celdas a n². El dibujo ilustra un valor de n; la inducción demuestra el paso para cualquier natural.</p>
+    </section>
+
+    <section id="prueba" class="view" hidden aria-labelledby="proof-title">
+      <div class="section-heading"><div><p class="eyebrow">LA IDEA SE CONVIERTE EN PRUEBA</p><h2 id="proof-title">Una meta cada vez.</h2></div><p>Lee el estado antes de cada acción. Los estados se han capturado al ejecutar Lean; esta página no es una sesión en vivo.</p></div>
+      <div class="proof-layout">
+        <nav class="steps" id="steps" aria-label="Pasos de la demostración"></nav>
+        <article class="proof-card" aria-labelledby="step-title">
+          <p id="step-position" class="eyebrow"></p><h3 id="step-title"></h3>
+          <p id="step-explanation"></p>
+          <div class="state-header"><span>ESTADO REAL DE LEAN · ANTES DE LA ACCIÓN</span><span id="state-status"></span></div>
+          <pre id="proof-state" tabindex="0"></pre>
+          <div class="action-label">ACCIÓN EN LA PRUEBA</div><pre class="action"><code id="proof-code"></code></pre>
+          <div class="technique-note"><span>TÉCNICA DE LECTURA</span><p id="step-technique"></p></div>
+          <div class="step-navigation"><button id="previous-step" type="button">← Anterior</button><button id="next-step" type="button">Siguiente →</button></div>
+        </article>
+      </div>
+      <section class="dependency-card" aria-labelledby="dependency-title"><h3 id="dependency-title">¿De qué depende la demostración?</h3><p>Selecciona una pieza para volver al paso donde se usa.</p>
+        <div class="dependency-map">
+          <button type="button" data-step="definicion"><span>01 · DEFINICIÓN</span><code>sumaImpares</code><small>Conecta n + 1 con n.</small></button>
+          <button type="button" data-step="lema"><span>02 · LEMA</span><code>paso_cuadrado</code><small>Resuelve el paso algebraico.</small></button>
+          <button type="button" data-step="hipotesis"><span>03 · PRINCIPIO</span><code>induction</code><small>Combina cero y sucesor.</small></button>
+          <div class="dependency-result"><span>↓ Las tres piezas permiten demostrar</span><code>sumaImpares n = n * n</code></div>
+        </div>
+      </section>
+      <details class="source-card"><summary>Ver la demostración original completa</summary><pre><code id="full-source"></code></pre><a href="../../index.html#/view-lean?file=demostraciones_matematicas%2FSumaImpares.lean">Abrir el archivo en el visor del curso ↗</a></details>
+      <p class="muted" id="trace-origin"></p>
+    </section>
+
+    <section id="tecnicas" class="view" hidden aria-labelledby="techniques-title">
+      <div class="section-heading"><div><p class="eyebrow">HERRAMIENTAS PARA ENTENDER</p><h2 id="techniques-title">Lee la prueba como una conversación.</h2></div><p>En cada línea: ¿qué sé?, ¿qué quiero?, ¿qué cambia con este paso?</p></div>
+      <div class="techniques-grid">
+        <article><span class="technique-number">01</span><h3>Traduce el enunciado</h3><p>Lee <code>∀</code> como «para todo» y <code>→</code> como «si… entonces…». Distingue las variables, las hipótesis y la conclusión antes de mirar las tácticas.</p><button class="text-button" type="button" data-step="enunciado">Aplicarlo al enunciado →</button></article>
+        <article><span class="technique-number">02</span><h3>Separa contexto y meta</h3><p>Por encima de <code>⊢</code> está lo que puedes usar. Por debajo, lo que falta demostrar. Una hipótesis no es otra tarea pendiente.</p><button class="text-button" type="button" data-step="hipotesis">Localizar la hipótesis inductiva →</button></article>
+        <article><span class="technique-number">03</span><h3>Predice la siguiente meta</h3><p>Antes de ejecutar <code>rw [ih]</code>, señala qué expresión cambiará. Después contrasta tu predicción con el Infoview.</p><button class="text-button" type="button" data-step="reescritura">Seguir la sustitución →</button></article>
+        <article><span class="technique-number">04</span><h3>Distingue calcular y usar un hecho</h3><p><code>rfl</code> cierra una igualdad por definición. <code>exact</code> entrega una prueba del tipo pedido. <code>rw</code> transforma una expresión usando una igualdad.</p><button class="text-button" type="button" data-step="definicion">Ver por qué basta rfl →</button></article>
+        <article><span class="technique-number">05</span><h3>Lee las dos ramas de la inducción</h3><p>En cero, empieza desde la definición. En el sucesor, usa el caso anterior para probar el siguiente. La hipótesis para k no concede el resultado para k + 1.</p><button class="text-button" type="button" data-step="base">Empezar por el caso base →</button></article>
+        <article><span class="technique-number">06</span><h3>Busca el lema pequeño</h3><p>En una cadena <code>calc</code>, comprueba cada igualdad por separado. Consulta el tipo del lema que justifica cada salto; no necesitas reconstruir toda su prueba a la vez.</p><button class="text-button" type="button" data-step="lema">Inspeccionar el cierre →</button></article>
+      </div>
+      <section class="quiz-card" aria-labelledby="quiz-title"><p class="eyebrow">PONLO A PRUEBA</p><h3 id="quiz-title">Comprueba tu lectura</h3><p>Estas preguntas revisan conceptos; la verificación formal sigue correspondiendo a Lean.</p><div id="questions"></div></section>
+      <p class="reading-note">Continúa con la <a href="../../index.html#/demostraciones_matematicas/tecnicas_para_entender_pruebas">guía de técnicas</a>: lectura hacia atrás, errores habituales, uso de lemas y ejercicios con solución.</p>
+    </section>
+  </main>
+  <footer><span>VER → EXPLICAR → DEMOSTRAR</span><a href="../../index.html#/demostraciones_matematicas/README">Volver a demostraciones matemáticas ↗</a></footer>
+</body>
+</html>
