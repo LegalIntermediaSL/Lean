@@ -3,7 +3,7 @@
   * [Empieza aquí: ruta inicial](/docs/ruta_inicial.md)
   * [Práctica sin respuestas y pistas](/practica/README.md)
   * [Demostraciones matemáticas: suma de impares](/demostraciones_matematicas/README.md)
-  * [Laboratorio visual de demostraciones](/demostraciones_matematicas/visualizaciones/index.html ':ignore')
+  * [Laboratorio visual de demostraciones](demostraciones_matematicas/visualizaciones/index.html ':ignore :target=_self')
   * [Cómo entender una prueba de Lean](/demostraciones_matematicas/tecnicas_para_entender_pruebas.md)
   * [Puente práctico a Mathlib](/ejemplos_mathlib/README.md)
   * [Alcance de los modelos didácticos](/docs/alcance_modelos.md)

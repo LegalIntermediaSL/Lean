@@ -1,6 +1,6 @@
 # Técnicas para entender demostraciones de Lean
 
-Empieza por el [laboratorio visual](visualizaciones/index.html ':ignore') o vuelve al [índice de demostraciones](README.md). El objetivo es poder explicar por qué cada paso transforma lo que falta demostrar.
+Empieza por el [laboratorio visual](visualizaciones/index.html ':ignore :target=_self') o vuelve al [índice de demostraciones](README.md). El objetivo es poder explicar por qué cada paso transforma lo que falta demostrar.
 
 ## 1. Traduce el tipo antes de leer la prueba
 

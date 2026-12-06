@@ -4,7 +4,7 @@ Cada ejemplo de esta carpeta reúne un enunciado matemático, una explicación d
 
 ## Ver y entender las demostraciones
 
-- [Abrir el laboratorio visual interactivo](visualizaciones/index.html ':ignore'): construye cuadrados con capas impares, recorre los estados de Lean y comprueba tu comprensión.
+- [Abrir el laboratorio visual interactivo](visualizaciones/index.html ':ignore :target=_self'): construye cuadrados con capas impares, recorre los estados de Lean y comprueba tu comprensión.
 - [Técnicas para entender pruebas de Lean](tecnicas_para_entender_pruebas.md): traducción de enunciados, contexto y meta, lectura de tácticas, inducción y uso de lemas.
 - [Cómo mantener las visualizaciones](visualizaciones/README.md): estructura del visualizador y regeneración de los estados.
 

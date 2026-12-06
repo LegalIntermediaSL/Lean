@@ -55,6 +55,18 @@
   <script>
     var resolveRepoPath = LeanPlayground.resolveRepoPath;
 
+    function resolveStaticLinks(html, routePath) {
+      var template = document.createElement('template');
+      template.innerHTML = html;
+      template.content.querySelectorAll('a[href]').forEach(function(link) {
+        var href = link.getAttribute('href') || '';
+        if (!/^(?:[a-z]+:|\/\/)/i.test(href) && /\.html(?:[?#]|$)/.test(href)) {
+          link.href = LeanPlayground.staticRepoUrl(routePath, href, window.location.href);
+        }
+      });
+      return template.innerHTML;
+    }
+
     function copyTextWithFeedback(btn, text, originalLabel) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function() {
@@ -86,7 +98,10 @@
             var link = e.target.closest('a');
             if (!link) return;
             var href = link.getAttribute('href') || '';
-            if (href.indexOf('.lean') !== -1 && href.indexOf('http') !== 0 && href.indexOf('view-lean') === -1) {
+            if (!/^(?:[a-z]+:|\/\/)/i.test(href) && /\.html(?:[?#]|$)/.test(href)) {
+              e.preventDefault();
+              window.location.href = LeanPlayground.staticRepoUrl(vm.route.path, href, window.location.href);
+            } else if (href.indexOf('.lean') !== -1 && href.indexOf('http') !== 0 && href.indexOf('view-lean') === -1) {
               e.preventDefault();
               var cleanPath = resolveRepoPath(vm.route.path, href);
               var idx = cleanPath.indexOf('LeanTT/');
@@ -155,21 +170,13 @@
                   next('<p>Error al cargar el archivo Lean: <code>' + err.message + '</code></p>');
                 });
             } else {
-              next(html);
+              next(resolveStaticLinks(html, vm.route.path));
             }
           });
 
           // 3. Añadir barra de botones ("Ejecutar en Playground" + "Copiar") a cada bloque Lean,
           //    concatenando automáticamente las definiciones previas de la misma página si usa `open ...`
           hook.doneEach(function() {
-            // Static HTML pages must resolve relative to the Markdown route and the
-            // deployment directory (e.g. /Lean/), rather than the domain root.
-            document.querySelectorAll('a[href]').forEach(function(link) {
-              var href = link.getAttribute('href') || '';
-              if (!/^(?:[a-z]+:|\/\/)/i.test(href) && /\.html(?:[?#]|$)/.test(href)) {
-                link.href = LeanPlayground.staticRepoUrl(vm.route.path, href, window.location.href);
-              }
-            });
             if (window.Prism) {
               window.Prism.highlightAll();
             }
@@ -235,10 +242,9 @@
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-lean.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
   <script type="module">
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";

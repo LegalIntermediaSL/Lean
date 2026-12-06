@@ -1,6 +1,6 @@
 # Visualizaciones de demostraciones
 
-[Abrir el laboratorio](index.html ':ignore') · [Guía de técnicas de lectura](../tecnicas_para_entender_pruebas.md) · [Volver a demostraciones](../README.md)
+[Abrir el laboratorio](index.html ':ignore :target=_self') · [Guía de técnicas de lectura](../tecnicas_para_entender_pruebas.md) · [Volver a demostraciones](../README.md)
 
 ## Qué incluye
 
