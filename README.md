@@ -1,10 +1,24 @@
-# Lean 4: Cálculo Lambda, Teoría de Tipos Dependientes, Física Matemática e IA Formal (81 Módulos + 6 Talleres + 4 Mini-Cursos + 5 Cuadernos `.ipynb` + 26 Guías)
+# Aprende Lean 4: demostraciones matemáticas, tipos dependientes y aplicaciones
 
 [![Lean 4 Kernel CI](https://github.com/LegalIntermediaSL/Lean/actions/workflows/ci.yml/badge.svg)](https://github.com/LegalIntermediaSL/Lean/actions/workflows/ci.yml)
 [![GitHub Pages Web](https://github.com/LegalIntermediaSL/Lean/actions/workflows/pages.yml/badge.svg)](https://legalintermediasl.github.io/Lean/)
 [![Open in Lean 4 Web Playground](https://img.shields.io/badge/Lean_4_Playground-Ejecutar_Online-blue?logo=lean)](https://live.lean-lang.org/)
 
-Bienvenido a este repositorio enciclopédico y curso práctico de **Lean 4** como **asistente de demostraciones** (*proof assistant*) y **lenguaje de programación funcional dependientemente tipado**, con una cobertura exhaustiva del **Cálculo Lambda ($\lambda$)**, la **Teoría de Tipos Dependientes (MLTT / CIC)**, la **Física Matemática y Computación Cuántica** y la **Verificación Formal de Sistemas, Compiladores, Criptografía ZK y Consenso Distribuido**.
+Este repositorio es una biblioteca didáctica y un curso práctico de **Lean 4** como **asistente de demostraciones** (*proof assistant*) y **lenguaje de programación funcional dependientemente tipado**, con materiales sobre **Cálculo Lambda ($\lambda$)**, la **Teoría de Tipos Dependientes (MLTT / CIC)**, la **Física Matemática y Computación Cuántica** y la **Verificación Formal de Sistemas, Compiladores, Criptografía ZK y Consenso Distribuido**.
+
+
+## Empieza aquí
+
+Si estás aprendiendo Lean, comienza por la **[ruta inicial de ocho etapas](docs/ruta_inicial.md)**. Incluye objetivos, práctica y criterios para saber cuándo avanzar.
+
+1. Abre el proyecto en VS Code y ejecuta `lake build`.
+2. Lee [tu primera demostración paso a paso (M14)](LeanTT/M14_DidacticStepByStepProofs.lean).
+3. Completa [el taller inicial sin respuestas](practica/E00_Fundamentos.lean), usando las [pistas progresivas](practica/README.md).
+4. Estudia la primera [demostración matemática: suma de impares](demostraciones_matematicas/README.md).
+
+Dispones de **40 declaraciones para practicar** en siete plantillas separadas de los solucionarios. Después puedes seguir el [puente práctico a Mathlib](ejemplos_mathlib/README.md) o elegir uno de los minicursos de ampliación.
+
+Los módulos avanzados son modelos didácticos. Consulta [su alcance formal](docs/alcance_modelos.md), especialmente en física y computación cuántica.
 
 ---
 
@@ -68,11 +82,11 @@ Un cuarto mini-curso autocontenido en [`docs/curso_fisica_matematica_lean4/`](do
 | :---: | :--- | :--- |
 | **Índice** | [**00_indice_minicurso_fisica_lean4.md**](docs/curso_fisica_matematica_lean4/00_indice_minicurso_fisica_lean4.md) | **Portada y Plan de Estudios** del Mini-Curso de Física Matemática y Computación Cuántica |
 | **Lección 01** | [**01_analisis_dimensional_y_unidades_dependientes.md**](docs/curso_fisica_matematica_lean4/01_analisis_dimensional_y_unidades_dependientes.md) | **Análisis Dimensional Dependiente (SI):** Grupo abeliano $\mathbb{Z}^7$ en `Quantity d`, seguridad estática de unidades y teorema trabajo-energía |
-| **Lección 02** | [**02_mecanica_lagrangiana_accion_y_noether.md**](docs/curso_fisica_matematica_lean4/02_mecanica_lagrangiana_accion_y_noether.md) | **Mecánica Lagrangiana:** Principio de mínima acción de Hamilton ($\delta S = 0 \iff \text{Euler-Lagrange}$) y demostración del **Teorema de Emmy Noether** |
+| **Lección 02** | [**02_mecanica_lagrangiana_accion_y_noether.md**](docs/curso_fisica_matematica_lean4/02_mecanica_lagrangiana_accion_y_noether.md) | **Mecánica Lagrangiana:** Modelo algebraico discreto de estacionariedad y conservación de momento bajo una hipótesis de simetría |
 | **Lección 03** | [**03_mecanica_hamiltoniana_poisson_y_simpleticos.md**](docs/curso_fisica_matematica_lean4/03_mecanica_hamiltoniana_poisson_y_simpleticos.md) | **Mecánica Hamiltoniana:** Espacio de fases, **Identidad de Jacobi** en $\mathfrak{sp}(2)$, **Teorema de Liouville** para integradores simplécticos y equilibrio de Boltzmann |
 | **Lección 04** | [**04_relatividad_especial_minkowski_y_lorentz.md**](docs/curso_fisica_matematica_lean4/04_relatividad_especial_minkowski_y_lorentz.md) | **Relatividad Especial:** Métrica de Minkowski $\eta_{\mu\nu}$, *boosts* de Lorentz exactos, **invariancia del cono de luz** y barrera sublumínica $|u \oplus_c v| < c$ |
 | **Lección 05** | [**05_espacios_hilbert_braket_y_algebra_pauli.md**](docs/curso_fisica_matematica_lean4/05_espacios_hilbert_braket_y_algebra_pauli.md) | **Espacios de Hilbert y Pauli-Clifford:** Enteros de Gauss $\mathbb{Z}[i]$, regla de Born, observables hermíticos ($A^\dagger = A$) y conjugación $H X H = Z$ |
-| **Lección 06** | [**06_entrelazamiento_bell_teleportacion_y_compilador_cuantico.md**](docs/curso_fisica_matematica_lean4/06_entrelazamiento_bell_teleportacion_y_compilador_cuantico.md) | **Información Cuántica y Cumbre V:** Prueba formal de **Entrelazamiento de Bell**, **No-Clonación**, **Teleportación Cuántica** y **Gottesman-Knill (`M80`)** |
+| **Lección 06** | [**06_entrelazamiento_bell_teleportacion_y_compilador_cuantico.md**](docs/curso_fisica_matematica_lean4/06_entrelazamiento_bell_teleportacion_y_compilador_cuantico.md) | **Información Cuántica y Cumbre V:** Prueba formal de **Entrelazamiento de Bell**, **No-Clonación**, **Teleportación Cuántica** y **actualización de Pauli de un qubit (`M80`)** |
 
 ---
 
@@ -94,7 +108,7 @@ Una guía práctica completa ([**Artículo 24**](docs/24_articulo_anatomia_demos
 
 ## 🧭 Rutas de Aprendizaje Recomendadas
 
-* **🟢 Ruta 1 — Empezar desde Cero (Paso a Paso y Didáctica):**
+* **🟢 Ruta 1 — Empezar desde Cero (Paso a Paso y Didáctica):** Sigue la [ruta inicial con criterios de dominio](docs/ruta_inicial.md) y trabaja las [plantillas sin respuestas](practica/README.md). Material de consulta:
   1. [00_vscode_ecosistema_y_tutoriales.md](docs/00_vscode_ecosistema_y_tutoriales.md) *(Instalar VS Code y entender el Lean Infoview)*
   2. [**M14_DidacticStepByStepProofs.lean**](LeanTT/M14_DidacticStepByStepProofs.lean) *(Tu primera demostración con el estado del Infoview comentado línea a línea)*
   3. [**M15_DidacticDependentTypesFromZero.lean**](LeanTT/M15_DidacticDependentTypesFromZero.lean) *(Tipos dependientes explicados con un restaurante, una cuenta bancaria y un ascensor)*
@@ -172,7 +186,7 @@ Una guía práctica completa ([**Artículo 24**](docs/24_articulo_anatomia_demos
 | **15** | [**M15_DidacticDependentTypesFromZero.lean**](LeanTT/M15_DidacticDependentTypesFromZero.lean) | **Didáctico 2** | **"Tipos Dependientes Cotidianos":** Menú del restaurante ($\Pi$), caja etiquetada ($\Sigma$), cuenta bancaria sin descubierto y ascensor tipado |
 | **16** | [**M16_DidacticLambdaCubeAndPTS.lean**](LeanTT/M16_DidacticLambdaCubeAndPTS.lean) | **Didáctico 3** | **"Las 8 Esquinas del Cubo de Barendregt":** Un ejemplo ejecutable para cada uno de los 8 sistemas ($\lambda^\to$ a $\lambda C$) |
 | **17** | [M17_VerifiedDataStructuresBST.lean](LeanTT/M17_VerifiedDataStructuresBST.lean) | Estructuras de Datos | Árboles Binarios de Búsqueda (`BST`), `mirror_mirror`, `mem_bstInsert_self` y `mem_bstInsert_of_mem` |
-| **18** | [M18_VerifiedSortingAlgorithms.lean](LeanTT/M18_VerifiedSortingAlgorithms.lean) | Algoritmos | `insertionSort`, predicado inductivo `Sorted` y demostración completa de `sorted_insertionSort` |
+| **18** | [M18_VerifiedSortingAlgorithms.lean](LeanTT/M18_VerifiedSortingAlgorithms.lean) | Algoritmos | `insertionSort_correct`: salida ordenada y permutación de la entrada, incluidos repetidos |
 | **19** | [M19_FiniteStateMachinesAndProtocols.lean](LeanTT/M19_FiniteStateMachinesAndProtocols.lean) | Protocolos / FSM | Mónada indexada por estados `Protocol s1 s2 α` (*Session Types*) para sesiones de red seguras por construcción |
 | **20** | [M20_VerifiedCompilerAndStackMachine.lean](LeanTT/M20_VerifiedCompilerAndStackMachine.lean) | Compiladores | Compilador de expresiones a máquina de pila y demostración formal del **Teorema de McCarthy-Painter** (`compile_correct`) |
 | **21** | [M21_NumberTheoryAndCryptography.lean](LeanTT/M21_NumberTheoryAndCryptography.lean) | Criptografía / ZK | Teoría de divisibilidad y verificación de **Soundness & Completeness** de puertas de circuitos R1CS/ZK (bit y multiplexor) |
@@ -226,7 +240,7 @@ Una guía práctica completa ([**Artículo 24**](docs/24_articulo_anatomia_demos
 | **69** | [M69_VerifiedHardwareAdderAndALU.lean](LeanTT/M69_VerifiedHardwareAdderAndALU.lean) | Hardware Digital RTL | Verificación a nivel de puertas booleanas de *Half-Adder*, *Full-Adder* (`fullAdder_correct`) y sumador *Ripple-Carry* (`rippleAdder2_correct`) |
 | **70** | [**M70_PatternUnificationAndStrictPositivity.lean**](LeanTT/M70_PatternUnificationAndStrictPositivity.lean) | **Proyecto Cumbre IV** | **Positividad Estricta en el Kernel (`isStrictlyPositive`) y Unificación de Patrones de Miller (`miller_pattern_unification_sound`)** |
 | **71** | [M71_DimensionalAnalysisAndSIUnits.lean](LeanTT/M71_DimensionalAnalysisAndSIUnits.lean) | Análisis Dimensional SI | Grupo abeliano $\mathbb{Z}^7$ en `Quantity d`, prevención estática de errores de unidades y **Teorema Trabajo-Energía** |
-| **72** | [M72_LagrangianMechanicsAndEulerLagrange.lean](LeanTT/M72_LagrangianMechanicsAndEulerLagrange.lean) | Mecánica Lagrangiana | Principio de Hamilton ($\delta S = 0 \iff \text{Euler-Lagrange}$), **Teorema de Emmy Noether** y oscilador armónico |
+| **72** | [M72_LagrangianMechanicsAndEulerLagrange.lean](LeanTT/M72_LagrangianMechanicsAndEulerLagrange.lean) | Mecánica Lagrangiana | Modelo algebraico discreto de estacionariedad, conservación de momento y oscilador; derivadas suministradas como datos |
 | **73** | [M73_HamiltonianMechanicsAndPoissonBrackets.lean](LeanTT/M73_HamiltonianMechanicsAndPoissonBrackets.lean) | Mecánica Hamiltoniana | 2-forma simpléctica, **Identidad de Jacobi** en $\mathfrak{sp}(2)$, **Teorema de Liouville Discreto** y Störmer-Verlet reversible |
 | **74** | [M74_SpecialRelativityAndMinkowskiMetric.lean](LeanTT/M74_SpecialRelativityAndMinkowskiMetric.lean) | Relatividad Especial | Métrica de Minkowski $\eta_{\mu\nu}$, *boosts* de Lorentz exactos, **invariancia del cono de luz** y barrera $|u \oplus_c v| < c$ |
 | **75** | [M75_StatisticalMechanicsAndEntropy.lean](LeanTT/M75_StatisticalMechanicsAndEntropy.lean) | Mecánica Estadística | Función de partición $Z$, cota del estado fundamental y **equilibrio estacionario bajo Balance Detallado** |
@@ -234,7 +248,7 @@ Una guía práctica completa ([**Artículo 24**](docs/24_articulo_anatomia_demos
 | **77** | [M77_PauliCliffordAlgebraAndUnitarity.lean](LeanTT/M77_PauliCliffordAlgebraAndUnitarity.lean) | Pauli y Clifford | Álgebra de espín ($X Y = i Z$, $\{X, Z\} = 0$), conjugación $H X H = Z, S X S^\dagger = Y$ y conservación unitaria |
 | **78** | [M78_QuantumEntanglementAndBellStates.lean](LeanTT/M78_QuantumEntanglementAndBellStates.lean) | Entrelazamiento / Bell | Producto tensorial, invariante de Segre-Schmidt y **demostración formal de entrelazamiento de la base de Bell** |
 | **79** | [M79_NoCloningTeleportationAndDeutschJozsa.lean](LeanTT/M79_NoCloningTeleportationAndDeutschJozsa.lean) | Protocolos Cuánticos | **Teorema de No-Clonación**, **Teleportación Cuántica de 3 Qubits** en las 4 ramas y **Algoritmo de Deutsch** |
-| **80** | [**M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean**](LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean) | **Proyecto Cumbre V** | **Optimizador Verificado de Circuitos Cuánticos (`denoteCircuit1_optimize1`), síntesis de `CZ` y Teorema de Gottesman-Knill** |
+| **80** | [**M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean**](LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean) | **Proyecto Cumbre V** | **Optimizador Verificado de Circuitos Cuánticos (`denoteCircuit1_optimize1`), síntesis de `CZ` y corrección de un paso de conjugación de Pauli de un qubit** |
 | **81** | [M81_ProofAnatomyAndAIScaffolding.lean](LeanTT/M81_ProofAnatomyAndAIScaffolding.lean) | Demostraciones + IA | **Teorema de Nicómaco** por *Blueprint*, generalización de acumuladores (`fastRev`) y auditoría *Spec-Audit* de no-vacuidad |
 | **E01** | [Exercises/E01_WorkoutLambdaAndLogic.lean](LeanTT/Exercises/E01_WorkoutLambdaAndLogic.lean) | Taller Práctico 01 | Cálculo $\lambda$, lógica constructiva y subtipos + [Solucionario `S01`](LeanTT/Solutions/S01_WorkoutLambdaAndLogic.lean) |
 | **E02** | [Exercises/E02_WorkoutInductiveFamiliesAndEquality.lean](LeanTT/Exercises/E02_WorkoutInductiveFamiliesAndEquality.lean) | Taller Práctico 02 | Familias inductivas indexadas `VecE α n`, `head`/`tail` seguros y fusión de `map` + [Solucionario `S02`](LeanTT/Solutions/S02_WorkoutInductiveFamiliesAndEquality.lean) |

@@ -70,9 +70,10 @@ def collect_markdown_files() -> list[pathlib.Path]:
         p = REPO_ROOT / root_md
         if p.is_file():
             files.append(p)
-    docs_dir = REPO_ROOT / "docs"
-    if docs_dir.is_dir():
-        files.extend(sorted(docs_dir.rglob("*.md")))
+    for directory in ("docs", "practica", "demostraciones_matematicas", "ejemplos_mathlib"):
+        folder = REPO_ROOT / directory
+        if folder.is_dir():
+            files.extend(sorted(p for p in folder.rglob("*.md") if ".lake" not in p.parts))
     return files
 
 
@@ -181,7 +182,7 @@ def verify_single_snippet(lean_bin: str, job: SnippetJob) -> str | None:
         try:
             proc = subprocess.run(
                 [lean_bin, tmp_path],
-                cwd=REPO_ROOT,
+                cwd=tempfile.gettempdir(),
                 env=env,
                 capture_output=True,
                 text=True,

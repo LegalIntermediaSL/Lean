@@ -3,7 +3,9 @@ import LeanTT.M79_NoCloningTeleportationAndDeutschJozsa
 /-!
 # Módulo 80 — PROYECTO CUMBRE V: Compilador Optimizador de Circuitos Cuánticos y Verificador Estabilizador de Gottesman-Knill
 Culminamos la **Línea de Física Matemática y Computación Cuántica (`M71`–`M80`)** construyendo dos
-herramientas verificadas de extremo a extremo en el kernel de Lean 4 (`0 sorry`):
+herramientas verificadas para los modelos que se describen a continuación.
+Alcance de la Parte B: un paso de conjugación de Pauli de **un qubit**. No se implementa
+un simulador estabilizador de n qubits ni se demuestra complejidad polinómica.
 
 ## Parte A — Compilador y Optimizador Verificado de Circuitos Cuánticos (`QCircuit1` / `QCircuit2`)
 Los procesadores cuánticos reales (superconductores e iones atrapados) sufren decoherencia rápida

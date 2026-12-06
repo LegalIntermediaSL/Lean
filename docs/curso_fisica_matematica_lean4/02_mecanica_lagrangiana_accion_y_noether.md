@@ -1,5 +1,7 @@
 # Lección 02: Mecánica Lagrangiana, Principio de Mínima Acción y Teorema de Noether en Lean 4
 
+> **Alcance formal:** el código usa modelos didácticos. En M72 las funciones `d1` y `d2` son datos independientes de `L`; las pruebas son algebraicas y no establecen diferenciabilidad. En M80 se verifica un paso de conjugación de Pauli de un qubit, sin un simulador general ni prueba de complejidad. Véase [qué está formalizado](../alcance_modelos.md).
+
 > **Módulos ejecutables asociados:** [`LeanTT/M72_LagrangianMechanicsAndEulerLagrange.lean`](../../LeanTT/M72_LagrangianMechanicsAndEulerLagrange.lean) y [`LeanTT/M38_VerifiedAutomaticDifferentiation.lean`](../../LeanTT/M38_VerifiedAutomaticDifferentiation.lean).
 > **Navegación:** [⬅ Lección 01: Análisis Dimensional](01_analisis_dimensional_y_unidades_dependientes.md) | [Siguiente: Mecánica Hamiltoniana y Simpléctica ➡](03_mecanica_hamiltoniana_poisson_y_simpleticos.md)
 
@@ -13,12 +15,12 @@ $$S[q] = \int_{t_0}^{t_N} L(q(t), \dot{q}(t))\,dt, \qquad \delta S[q] = 0 \iff \
 En la geometría diferencial discreta moderna (**Marsden & West, 2001** — *Discrete Mechanics and Variational Integrators*), sustituimos la integral en cada intervalo $[t_k, t_{k+1}]$ por un **Lagrangiano discreto exacto** $L_d(q_k, q_{k+1})$. Para una trayectoria de dos pasos $(q_0, q_1, q_2)$ con extremos fijos ($\delta q_0 = \delta q_2 = 0$), variar el punto intermedio $q_1 \mapsto q_1 + \delta q_1$ produce:
 $$\delta S = \big(D_2 L_d(q_0, q_1) + D_1 L_d(q_1, q_2)\big)\cdot \delta q_1.$$
 
-¡Esta formulación no es una mera aproximación numérica: conserva de forma **exacta** la estructura simpléctica y todas las leyes de conservación de Noether sin necesidad de límites analíticos complejos!
+La mecánica variacional discreta motiva estas identidades. El código siguiente demuestra la equivalencia algebraica definida; no prueba por sí mismo propiedades simplécticas ni todas las leyes de conservación del sistema continuo.
 
 ```lean
 namespace CursoFisica.L02
 
-/-- Un Lagrangiano discreto `L(qa, qb)` con sus derivadas parciales exactas `d1` y `d2`: -/
+/-- Datos `L`, `d1`, `d2`; la estructura no exige que `d1` y `d2` sean derivadas de `L`: -/
 structure DiscreteLagrangian where
   L  : Int → Int → Int
   d1 : Int → Int → Int

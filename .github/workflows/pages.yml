@@ -29,7 +29,10 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html README.md _sidebar.md .nojekyll LICENSE LeanTT.lean Main.lean _site/
-          cp -r docs LeanTT notebooks _site/
+          cp -r docs LeanTT notebooks assets practica demostraciones_matematicas _site/
+          mkdir -p _site/ejemplos_mathlib
+          cp ejemplos_mathlib/README.md ejemplos_mathlib/PuenteMathlib.lean ejemplos_mathlib/lakefile.lean ejemplos_mathlib/lean-toolchain _site/ejemplos_mathlib/
+          cp -r ejemplos_mathlib/PuenteMathlib _site/ejemplos_mathlib/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

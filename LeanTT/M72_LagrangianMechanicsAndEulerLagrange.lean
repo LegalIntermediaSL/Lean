@@ -7,8 +7,13 @@ En lugar de postular $F = ma$ ad hoc, toda la física fundamental moderna (desde
 hasta el Modelo Estándar) deriva las ecuaciones de movimiento del **Principio de Acción Estacionaria
 de Hamilton** ($\delta S[q] = 0$).
 
-En este módulo formalizamos de manera 100% constructiva y ejecutable:
-1. Lagrangianos discretos diferenciables $L_d(q_k, q_{k+1})$ con sus derivadas parciales exactas
+Alcance: este es un modelo algebraico sobre `Int`. `L`, `d1` y `d2` son datos
+independientes; no se verifica que `d1` y `d2` sean derivadas de `L`. La primera variación
+se define mediante esos datos. Los resultados prueban consecuencias algebraicas bajo
+las hipótesis indicadas, no el teorema continuo general de Noether.
+
+En este módulo estudiamos:
+1. Datos de Lagrangianos discretos $L_d(q_k, q_{k+1})$ con datos que representan derivadas parciales
    $D_1 L_d$ y $D_2 L_d$ (estilo números duales del Módulo 38).
 2. La **Primera Variación de la Acción** en 2 pasos con extremos fijos ($\delta q_0 = \delta q_2 = 0$),
    demostrando formalmente que la acción es estacionaria al primer orden ($\delta S = 0$ para todo
@@ -23,8 +28,8 @@ En este módulo formalizamos de manera 100% constructiva y ejecutable:
 
 namespace LeanTT.M72
 
-/-- Especificación de un Lagrangiano discreto de 1 paso $L_d(q_a, q_b)$ equipado con sus dos
-    derivadas parciales exactas $D_1 L_d = \frac{\partial L_d}{\partial q_a}$ y
+/-- Especificación de un Lagrangiano discreto de 1 paso $L_d(q_a, q_b)$ equipado con dos funciones interpretadas como
+    derivadas parciales; esta estructura no exige su relación con `L`: $D_1 L_d = \frac{\partial L_d}{\partial q_a}$ y
     $D_2 L_d = \frac{\partial L_d}{\partial q_b}$. -/
 structure DiscreteLagrangian where
   L  : Int → Int → Int
@@ -86,7 +91,7 @@ theorem euler_lagrange_iff_momentum_matching (sys : DiscreteLagrangian) (q0 q1 q
 def IsTranslationSymmetric (sys : DiscreteLagrangian) : Prop :=
   ∀ qa qb : Int, sys.d1 qa qb + sys.d2 qa qb = 0
 
-/-- **TEOREMA DE EMMY NOETHER (1918) — Versión Variacional Exacta:**
+/-- **CONSERVACIÓN ALGEBRAICA DEL MOMENTO — Modelo discreto inspirado en Noether:**
     Si el Lagrangiano `sys` posee simetría de traslación (`IsTranslationSymmetric sys`) y
     la trayectoria `(q0, q1, q2)` satisface las ecuaciones de Euler-Lagrange (`SatisfiesDEL`),
     entonces el **momento canónico se conserva exactamente de un paso al siguiente**:

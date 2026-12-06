@@ -26,3 +26,27 @@ jobs:
       - name: Verify all Markdown internal links and executable Lean 4 Playground snippets
         run: |
           python3 scripts/check_doc_snippets.py
+      - name: Verify practice templates and standalone Playground modules
+        run: |
+          python3 scripts/check_practice.py
+          node scripts/check_playground.cjs
+
+  mathlib:
+    name: Verify independent Mathlib learning project
+    runs-on: ubuntu-latest
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        working-directory: ejemplos_mathlib
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Prepare Mathlib and verify examples
+        run: |
+          lake update
+          lake exe cache get Mathlib.Tactic.Ring
+          lake build

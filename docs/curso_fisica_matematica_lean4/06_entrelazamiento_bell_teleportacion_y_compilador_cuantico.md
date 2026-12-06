@@ -1,5 +1,7 @@
 # Lección 06: Entrelazamiento de Bell, No-Clonación, Teleportación Cuántica y Proyecto Cumbre V (Gottesman-Knill)
 
+> **Alcance formal:** el código usa modelos didácticos. En M72 las funciones `d1` y `d2` son datos independientes de `L`; las pruebas son algebraicas y no establecen diferenciabilidad. En M80 se verifica un paso de conjugación de Pauli de un qubit, sin un simulador general ni prueba de complejidad. Véase [qué está formalizado](../alcance_modelos.md).
+
 > **Módulos ejecutables asociados:** [`LeanTT/M78_QuantumEntanglementAndBellStates.lean`](../../LeanTT/M78_QuantumEntanglementAndBellStates.lean), [`LeanTT/M79_NoCloningTeleportationAndDeutschJozsa.lean`](../../LeanTT/M79_NoCloningTeleportationAndDeutschJozsa.lean) y [**`LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean` (Proyecto Cumbre V)**](../../LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean).
 > **Navegación:** [⬅ Lección 05: Hilbert y Pauli-Clifford](05_espacios_hilbert_braket_y_algebra_pauli.md) | [🎓 Volver al Índice del Mini-Curso IV](00_indice_minicurso_fisica_lean4.md)
 
@@ -114,7 +116,7 @@ theorem teleport_always_succeeds (ψ : Ket2R) (m1 m2 : Bool) :
 
 ---
 
-## 3. Proyecto Cumbre V (`M80`): Optimizador de Circuitos y Simulador de Gottesman-Knill
+## 3. Proyecto Cumbre V (`M80`): Optimizador de Circuitos y Actualización de Pauli de un Qubit
 
 En [**`LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean`**](../../LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean) cerramos el curso construyendo dos pilares de la ingeniería cuántica verificada:
 

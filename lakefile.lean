@@ -3,8 +3,13 @@ open Lake DSL
 
 package «LeanTT» where
   leanOptions := #[
-    ⟨`pp.unicode.fun, true⟩
+    ⟨`pp.unicode.fun, true⟩,
+    ⟨`warningAsError, true⟩
   ]
+
+@[default_target]
+lean_lib «demostraciones_matematicas» where
+  globs := #[.submodules `demostraciones_matematicas]
 
 @[default_target]
 lean_lib «LeanTT» where

@@ -33,7 +33,6 @@ theorem ej3_cons_head_tail {α : Type u} {n : Nat} (v : VecE α (n + 1)) :
 
 /-- EJERCICIO 4 (Mapeo preservando el índice de longitud `n`):
     Define `map` sobre `VecE α n` y demuestra que mapear la identidad devuelve el mismo vector. -/
-@[simp]
 def ej4_map {α : Type u} {β : Type v} {n : Nat} (f : α → β) : VecE α n → VecE β n := by
   sorry
 

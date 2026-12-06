@@ -3,7 +3,7 @@ import LeanTT
 /-!
 # Ejecutable CLI Interactivo `leantt` (`lake exe leantt`)
 Ejecuta en vivo una batería de pruebas y demostraciones computacionales a través de los
-**80 módulos verificados (`M01`–`M80`)** y los **5 Proyectos Cumbre (`M40`, `M50`, `M60`, `M70`, `M80`)**.
+**81 módulos (`M01`–`M81`)** y los **5 Proyectos Cumbre (`M40`, `M50`, `M60`, `M70`, `M80`)**.
 -/
 
 def main : IO Unit := do
@@ -71,4 +71,4 @@ def main : IO Unit := do
   IO.println s!"[M81 - Proof & AI] Nicómaco n=10: cubos={nic10.1}, cuadradoSuma={nic10.2} | fastRev={repr revDemo}"
 
   IO.println ""
-  IO.println "✅ Todos los 81 módulos (M01-M81) y 6 talleres (E01-E06) verificados y ejecutados con éxito."
+  IO.println "✅ Ejemplos ejecutables completados. Las pruebas formales se comprueban con lake build."

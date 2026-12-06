@@ -1,5 +1,10 @@
 * **Inicio y Rutas**
   * [Portada y Mapa Conceptual](/README.md)
+  * [Empieza aquí: ruta inicial](/docs/ruta_inicial.md)
+  * [Práctica sin respuestas y pistas](/practica/README.md)
+  * [Demostraciones matemáticas: suma de impares](/demostraciones_matematicas/README.md)
+  * [Puente práctico a Mathlib](/ejemplos_mathlib/README.md)
+  * [Alcance de los modelos didácticos](/docs/alcance_modelos.md)
   * [00. VS Code, Librerías y Tutoriales](/docs/00_vscode_ecosistema_y_tutoriales.md)
   * [13. Webs, TauCeti, zkEVM y Vídeos](/docs/13_enlaces_webs_proyectos_y_videos.md)
   * [14. Tratado Completo de TTD desde Cero](/docs/14_tratado_completo_teoria_tipos_dependientes.md)

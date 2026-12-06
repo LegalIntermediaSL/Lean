@@ -19,7 +19,7 @@ theorem paso_cuadrado (n : Nat) :
   calc
     n * n + (2 * n + 1) = n * n + n + n + 1 := by omega
     _ = n * (n + 1) + (n + 1) := by rw [Nat.mul_add, Nat.mul_one]; omega
-    _ = (n + 1) * (n + 1) := (Nat.add_mul n 1 (n + 1)).symm.trans (by simp)
+    _ = (n + 1) * (n + 1) := by rw [Nat.add_mul, Nat.one_mul]
 
 /-- Teorema principal: la suma de los primeros `n` impares es `n²`. -/
 theorem sumaImpares_eq_cuadrado (n : Nat) : sumaImpares n = n * n := by

@@ -1,5 +1,7 @@
 # Módulo 23: Física Matemática, Mecánica Lagrangiana/Hamiltoniana, Relatividad Especial y Computación Cuántica en Lean 4 (`M71`–`M80`)
 
+> **Alcance formal:** el código usa modelos didácticos. En M72 las funciones `d1` y `d2` son datos independientes de `L`; las pruebas son algebraicas y no establecen diferenciabilidad. En M80 se verifica un paso de conjugación de Pauli de un qubit, sin un simulador general ni prueba de complejidad. Véase [qué está formalizado](alcance_modelos.md).
+
 > **Archivos Lean 4 ejecutables asociados:**
 > * **Física Clásica, Relatividad y Estadística:** [`M71_DimensionalAnalysisAndSIUnits.lean`](../LeanTT/M71_DimensionalAnalysisAndSIUnits.lean), [`M72_LagrangianMechanicsAndEulerLagrange.lean`](../LeanTT/M72_LagrangianMechanicsAndEulerLagrange.lean), [`M73_HamiltonianMechanicsAndPoissonBrackets.lean`](../LeanTT/M73_HamiltonianMechanicsAndPoissonBrackets.lean), [`M74_SpecialRelativityAndMinkowskiMetric.lean`](../LeanTT/M74_SpecialRelativityAndMinkowskiMetric.lean), [`M75_StatisticalMechanicsAndEntropy.lean`](../LeanTT/M75_StatisticalMechanicsAndEntropy.lean).
 > * **Mecánica Cuántica, Información Cuántica y Proyecto Cumbre V:** [`M76_QuantumHilbertSpacesAndBraKet.lean`](../LeanTT/M76_QuantumHilbertSpacesAndBraKet.lean), [`M77_PauliCliffordAlgebraAndUnitarity.lean`](../LeanTT/M77_PauliCliffordAlgebraAndUnitarity.lean), [`M78_QuantumEntanglementAndBellStates.lean`](../LeanTT/M78_QuantumEntanglementAndBellStates.lean), [`M79_NoCloningTeleportationAndDeutschJozsa.lean`](../LeanTT/M79_NoCloningTeleportationAndDeutschJozsa.lean), [`M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean`](../LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean).
@@ -17,7 +19,7 @@
 6. [Mecánica Estadística, Función de Partición y Balance Detallado de Boltzmann (`M75`)](#6-mecánica-estadística-función-de-partición-y-balance-detallado-de-boltzmann-m75)
 7. [Espacios de Hilbert Cuánticos, Bra-Ket, Observables Hermíticos y Pauli-Clifford (`M76`–`M77`)](#7-espacios-de-hilbert-cuánticos-bra-ket-observables-hermíticos-y-pauli-clifford-m76m77)
 8. [Entrelazamiento de Bell, No-Clonación, Teleportación Cuántica y Deutsch (`M78`–`M79`)](#8-entrelazamiento-de-bell-no-clonación-teleportación-cuántica-y-deutsch-m78m79)
-9. [Proyecto Cumbre V (`M80`): Compilador de Circuitos Cuánticos y Teorema de Gottesman-Knill](#9-proyecto-cumbre-v-m80-compilador-de-circuitos-cuánticos-y-teorema-de-gottesman-knill)
+9. [Proyecto Cumbre V (`M80`): Compilador de Circuitos Cuánticos y Actualización de Pauli de un qubit](#9-proyecto-cumbre-v-m80-compilador-y-actualización-de-pauli-de-un-qubit)
 
 ---
 
@@ -164,8 +166,8 @@ En [`M78`](../LeanTT/M78_QuantumEntanglementAndBellStates.lean) y [`M79`](../Lea
 
 ---
 
-## 9. Proyecto Cumbre V (`M80`): Compilador de Circuitos Cuánticos y Teorema de Gottesman-Knill
+## 9. Proyecto Cumbre V (`M80`): Compilador y Actualización de Pauli de un Qubit
 
 En [`LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean`](../LeanTT/M80_VerifiedQuantumCircuitCompilerAndStabilizers.lean) integramos toda la línea cuántica en dos motores certificados:
 1. **Optimizador de Circuitos Cuánticos (`optimize1`):** cancela pares involutivos ($XX, YY, ZZ \to I$), inversos adjuntos ($S S^\dagger, S^\dagger S \to I$) y fusiona fases ($S S \to Z$), con prueba formal de equivalencia unitaria (`denoteCircuit1_optimize1`) y no-crecimiento de profundidad (`length_optimize1_le`), más síntesis exacta de `CZ` con `CNOT` y Hadamard (`cz_from_cnot_and_hadamard`).
-2. **Simulador Estabilizador de Gottesman-Knill (`conjugatePauliSymbolic`):** propaga operadores de Pauli con signo $\pm\{I, X, Y, Z\}$ en tiempo constante $O(1)$ bajo generadores de Clifford $\{H, S, X, Z\}$ y certifica mediante `gottesman_knill_step_sound` que la actualización simbólica reproduce idénticamente el producto matricial cuántico $C P C^\dagger$.
+2. **Actualizador de Pauli de un qubit (`conjugatePauliSymbolic`):** propaga operadores de Pauli con signo $\pm\{I, X, Y, Z\}$ en tiempo constante $O(1)$ bajo generadores de Clifford $\{H, S, X, Z\}$ y certifica mediante `gottesman_knill_step_sound` que la actualización simbólica reproduce idénticamente el producto matricial cuántico $C P C^\dagger$.
