@@ -87,6 +87,8 @@ def check_markdown_links(md_files: list[pathlib.Path]) -> list[str]:
         stripped = re.sub(r"`[^`\n]+`", "", stripped)
         for match in LINK_RE.finditer(stripped):
             target = match.group(1).strip()
+            # Docsify link options, e.g. (page.html ':ignore'), are not part of the path.
+            target = re.sub(r"\s+['\"][^'\"]*['\"]$", "", target)
             if not target or target.startswith(("#", "http://", "https://", "mailto:", "javascript:")):
                 continue
             clean_path = target.split("#", 1)[0].split("?", 1)[0].strip()

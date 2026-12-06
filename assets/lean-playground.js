@@ -60,6 +60,10 @@
     }
 
 
+  function staticRepoUrl(currentRoutePath, href, pageUrl) {
+    return new URL(resolveRepoPath(currentRoutePath, href), new URL('.', pageUrl)).href;
+  }
+
   function localModule(name) {
     return /^(LeanTT|demostraciones_matematicas)(\.|$)/.test(name);
   }
@@ -93,7 +97,7 @@
       '\n\n' + bodies.join('\n\n');
   }
 
-  var api = { buildModule: buildModule, parseImports: parseImports, resolveRepoPath: resolveRepoPath };
+  var api = { buildModule: buildModule, parseImports: parseImports, resolveRepoPath: resolveRepoPath, staticRepoUrl: staticRepoUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LeanPlayground = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -162,6 +162,14 @@
           // 3. Añadir barra de botones ("Ejecutar en Playground" + "Copiar") a cada bloque Lean,
           //    concatenando automáticamente las definiciones previas de la misma página si usa `open ...`
           hook.doneEach(function() {
+            // Static HTML pages must resolve relative to the Markdown route and the
+            // deployment directory (e.g. /Lean/), rather than the domain root.
+            document.querySelectorAll('a[href]').forEach(function(link) {
+              var href = link.getAttribute('href') || '';
+              if (!/^(?:[a-z]+:|\/\/)/i.test(href) && /\.html(?:[?#]|$)/.test(href)) {
+                link.href = LeanPlayground.staticRepoUrl(vm.route.path, href, window.location.href);
+              }
+            });
             if (window.Prism) {
               window.Prism.highlightAll();
             }

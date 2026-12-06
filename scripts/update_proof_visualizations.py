@@ -39,7 +39,8 @@ def generate() -> str:
               if m.get("kind") == "trace" and m.get("pos", {}).get("line") in markers}
     if set(traces) != {step[0] for step in STEPS}:
         raise RuntimeError(f"Trazas incompletas: {sorted(traces)}")
-    version = subprocess.check_output(["lake", "env", "lean", "--version"], cwd=ROOT, text=True).strip()
+    version_output = subprocess.check_output(["lake", "env", "lean", "--version"], cwd=ROOT, text=True).strip()
+    version = "Lean " + re.search(r"version ([^,\s)]+)", version_output).group(1)
     payload = {
         "title": "La suma de impares forma un cuadrado",
         "compiler": version,
@@ -60,11 +61,8 @@ def main() -> None:
     args = parser.parse_args()
     generated = generate()
     if args.check:
-        # The platform/build metadata in --version can differ between Linux and macOS.
         stored = OUTPUT.read_text() if OUTPUT.exists() else ""
-        def normalize(text: str) -> str:
-            return re.sub(r'"compiler": "[^"]*"', '"compiler": "Lean"', text)
-        if normalize(stored) != normalize(generated):
+        if stored != generated:
             raise SystemExit("Las trazas visuales están desactualizadas. Ejecuta python3 scripts/update_proof_visualizations.py")
         print("✔ Siete estados visuales reproducidos con Lean; fuentes y trazas sincronizadas.")
     else:

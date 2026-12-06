@@ -20,6 +20,8 @@ Dispones de **40 declaraciones para practicar** en siete plantillas separadas de
 
 Los módulos avanzados son modelos didácticos. Consulta [su alcance formal](docs/alcance_modelos.md), especialmente en física y computación cuántica.
 
+Explora el [laboratorio visual de demostraciones](demostraciones_matematicas/visualizaciones/index.html ':ignore') y la [guía de técnicas para entender pruebas de Lean](demostraciones_matematicas/tecnicas_para_entender_pruebas.md): geometría interactiva, estados reales del verificador y preguntas de comprensión.
+
 ---
 
 ## 🎓 Mini-Curso I: Teoría de Tipos Dependientes (Edición Ampliada de Wikipedia — 11 Documentos)

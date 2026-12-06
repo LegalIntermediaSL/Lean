@@ -2,6 +2,14 @@
 
 Cada ejemplo de esta carpeta reúne un enunciado matemático, una explicación de la estrategia y un archivo `.lean` que verifica la prueba. Empieza después de aprender `rw`, `calc` e `induction` en la [ruta inicial](../docs/ruta_inicial.md).
 
+## Ver y entender las demostraciones
+
+- [Abrir el laboratorio visual interactivo](visualizaciones/index.html ':ignore'): construye cuadrados con capas impares, recorre los estados de Lean y comprueba tu comprensión.
+- [Técnicas para entender pruebas de Lean](tecnicas_para_entender_pruebas.md): traducción de enunciados, contexto y meta, lectura de tácticas, inducción y uso de lemas.
+- [Cómo mantener las visualizaciones](visualizaciones/README.md): estructura del visualizador y regeneración de los estados.
+
+El laboratorio funciona sin instalar bibliotecas y puede abrirse directamente desde su archivo HTML o desde la web del curso. Los estados mostrados se capturan de [una reconstrucción verificable de la prueba](SumaImparesTraza.lean); la página no ejecuta Lean en vivo.
+
 ## Ejemplo 01: la suma de impares es un cuadrado
 
 **Enunciado.** Para todo número natural $n$:
