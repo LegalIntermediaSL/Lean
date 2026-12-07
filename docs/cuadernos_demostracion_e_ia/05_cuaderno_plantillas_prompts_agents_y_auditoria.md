@@ -76,7 +76,7 @@ end AuditoriaSegura
 
 ### Plantilla A — Prompt de Creación desde Cero con *Blueprint*
 ```markdown
-Quiero formalizar y demostrar en Lean 4 (toolchain v4.35.0, sin `sorry` y con 0 warnings) el
+Quiero formalizar y demostrar en Lean 4 (toolchain v4.36.0, sin `sorry` y con 0 warnings) el
 siguiente resultado: [DESCRIPCIÓN DEL TEOREMA].
 
 Sigue estrictamente este protocolo en 4 pasos:

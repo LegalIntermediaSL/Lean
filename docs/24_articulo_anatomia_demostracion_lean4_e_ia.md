@@ -4,7 +4,7 @@
 > * **Artículo complementario de arquitectura de búsqueda IA:** [**Artículo 25 — Estrategia de la IA para Formalizar Demostraciones (Puente LSP/MCP, Autoformalización, MCTS, DSP y RAG Mathlib)**](25_estrategia_ia_formalizacion_y_busqueda_pruebas.md).
 > * **Módulo Lean 4 verificado:** [`LeanTT/M81_ProofAnatomyAndAIScaffolding.lean`](../LeanTT/M81_ProofAnatomyAndAIScaffolding.lean) (`0 sorry`, `0 warnings`).
 > * **Colección de 5 Cuadernos Web Interactivos (con ejecución en Playground):** [**Índice de Cuadernos Web (`docs/cuadernos_demostracion_e_ia/`)**](cuadernos_demostracion_e_ia/00_indice_cuadernos_demostracion_e_ia.md).
-> * **Colección de 5 Jupyter Notebooks (`.ipynb`) pre-ejecutados contra `lean v4.35.0`:**
+> * **Colección de 5 Jupyter Notebooks (`.ipynb`) pre-ejecutados contra `lean v4.36.0`:**
 >   1. [`notebooks/01_del_papel_al_infoview_paso_a_paso.ipynb`](../notebooks/01_del_papel_al_infoview_paso_a_paso.ipynb)
 >   2. [`notebooks/02_induccion_teorema_nicomaco_y_calc.ipynb`](../notebooks/02_induccion_teorema_nicomaco_y_calc.ipynb)
 >   3. [`notebooks/03_generalizacion_invariantes_y_acumuladores.ipynb`](../notebooks/03_generalizacion_invariantes_y_acumuladores.ipynb)
@@ -281,7 +281,7 @@ Durante la creación misma del módulo [`M81_ProofAnatomyAndAIScaffolding.lean`]
      dsimp [s]
      rw [← Nat.mul_assoc 4 ((k + 1) * (k + 1)) (k + 1), ...]
    ```
-2. **Respuesta exacta del compilador de Lean 4 (`v4.35.0`):**
+2. **Respuesta exacta del compilador de Lean 4 (`v4.36.0`):**
    ```text
    error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
      (k + 1) * (k + 1) * (k + 1)

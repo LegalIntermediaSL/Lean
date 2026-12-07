@@ -43,9 +43,10 @@ def find_lean_binary() -> str:
     env_lean = shutil.which("lean")
     if env_lean:
         return env_lean
+    toolchain = (REPO_ROOT / "lean-toolchain").read_text().strip()
     home = pathlib.Path.home()
     candidates = [
-        home / ".elan" / "toolchains" / "leanprover--lean4---v4.35.0" / "bin" / "lean",
+        home / ".elan" / "toolchains" / toolchain.replace("/", "--").replace(":", "---") / "bin" / "lean",
         home / ".elan" / "bin" / "lean",
     ]
     for cand in candidates:
@@ -211,6 +212,10 @@ def verify_single_snippet(lean_bin: str, job: SnippetJob) -> str | None:
 
 def main() -> int:
     lean_bin = find_lean_binary()
+    expected = (REPO_ROOT / "lean-toolchain").read_text().strip().rsplit(":v", 1)[-1]
+    version = subprocess.check_output([lean_bin, "--version"], cwd=REPO_ROOT, text=True)
+    if not re.search(rf"version {re.escape(expected)}(?:,|\s|\))", version):
+        raise RuntimeError(f"Se requiere Lean {expected}; el compilador encontrado informa: {version.strip()}")
     md_files = collect_markdown_files()
     print(f"Usando compilador Lean: {lean_bin}")
     print(f"Archivos Markdown detectados: {len(md_files)}")

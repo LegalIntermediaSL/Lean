@@ -23,7 +23,7 @@ theorem symplecticForm_self_FALLIDO (q p : Int) : q * p - p * q = 0 := by
   omega
 ```
 
-**Diagnóstico exacto devuelto por `lean v4.35.0`:**
+**Diagnóstico exacto devuelto por `lean v4.36.0`:**
 ```text
 error: omega could not prove the goal:
 a possible counterexample may satisfy the constraints

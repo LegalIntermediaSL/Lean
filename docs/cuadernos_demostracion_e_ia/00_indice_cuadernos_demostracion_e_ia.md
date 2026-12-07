@@ -9,7 +9,7 @@
 
 Esta colección está disponible simultáneamente en **dos formatos sincronizados**:
 1. **En esta Web Interactiva (Docsify + Lean 4 Web Playground):** cada celda de código Lean 4 incluye los botones `▶ Ejecutar en Lean 4 Web Playground` y `📋 Copiar código` sin instalar nada.
-2. **En Jupyter Notebooks (`.ipynb`) ejecutables localmente en VS Code / JupyterLab** (en la carpeta [`notebooks/`](../../notebooks/01_del_papel_al_infoview_paso_a_paso.ipynb)), cuyas celdas invocan en directo el compilador `lean v4.35.0` desde Python y ya incluyen todas las salidas reales del kernel pre-ejecutadas.
+2. **En Jupyter Notebooks (`.ipynb`) ejecutables localmente en VS Code / JupyterLab** (en la carpeta [`notebooks/`](../../notebooks/01_del_papel_al_infoview_paso_a_paso.ipynb)), cuyas celdas invocan en directo el compilador `lean v4.36.0` desde Python y ya incluyen todas las salidas reales del kernel pre-ejecutadas.
 
 ---
 

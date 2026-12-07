@@ -1,6 +1,6 @@
 # Puente práctico a Mathlib
 
-Este proyecto independiente enseña a importar una biblioteca, reutilizar sus estructuras y buscar lemas. Usa Lean 4.35.0 y fija Mathlib al commit `56a005855ea17e0b0958f73ec801ae140b0a1679` de la versión `v4.35.0`, para que la configuración sea reproducible.
+Este proyecto independiente enseña a importar una biblioteca, reutilizar sus estructuras y buscar lemas. Usa Lean 4.36.0 y fija Mathlib al commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` de la versión `v4.36.0`, para que la configuración sea reproducible.
 
 La primera preparación necesita conexión y espacio para las dependencias y su caché. El curso principal sigue compilándose sin Mathlib.
 
