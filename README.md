@@ -9,6 +9,8 @@ Este repositorio es una biblioteca didáctica y un curso práctico de **Lean 4**
 
 ## Empieza aquí
 
+El proyecto usa **Lean 4.36.0**, fijado en `lean-toolchain`. El puente independiente a Mathlib usa la misma versión y mantiene sus dependencias fijadas por commit.
+
 Si estás aprendiendo Lean, comienza por la **[ruta inicial de ocho etapas](docs/ruta_inicial.md)**. Incluye objetivos, práctica y criterios para saber cuándo avanzar.
 
 1. Abre el proyecto en VS Code y ejecuta `lake build`.
@@ -21,6 +23,29 @@ Dispones de **40 declaraciones para practicar** en siete plantillas separadas de
 Los módulos avanzados son modelos didácticos. Consulta [su alcance formal](docs/alcance_modelos.md), especialmente en física y computación cuántica.
 
 Explora el [laboratorio visual de demostraciones](demostraciones_matematicas/visualizaciones/index.html ':ignore :target=_self') y la [guía de técnicas para entender pruebas de Lean](demostraciones_matematicas/tecnicas_para_entender_pruebas.md): geometría interactiva, estados reales del verificador y preguntas de comprensión.
+
+### Verificar los materiales localmente
+
+Desde la raíz del proyecto, con elan, Python 3.10 o posterior y Node.js instalados:
+
+```bash
+lake build
+lake exe leantt
+python3 scripts/check_doc_snippets.py
+python3 scripts/check_practice.py
+node scripts/check_playground.cjs
+python3 scripts/update_proof_visualizations.py --check
+node scripts/check_proof_visualizations.cjs
+python3 scripts/check_notebooks.py
+```
+
+Los cuadernos se comprueban sin instalar Jupyter. Para regenerar sus salidas después de cambiar código o compilador, ejecuta `python3 scripts/check_notebooks.py --update`. Abiertos en Jupyter o VS Code, funcionan desde la raíz del repositorio o desde `notebooks/`.
+
+### Ahorrar espacio local
+
+El curso principal no necesita Mathlib. Sus dependencias se descargan únicamente al trabajar dentro de `ejemplos_mathlib/`; sigue las instrucciones de su [README](ejemplos_mathlib/README.md). Evita descargar la caché completa de Mathlib si solo necesitas el ejemplo de binomio.
+
+Después de verificar ese proyecto independiente puedes borrar `ejemplos_mathlib/.lake/` para recuperar el espacio de sus dependencias y compilaciones. Lake las regenerará desde `lake-manifest.json` la próxima vez que las necesites. `lake clean`, desde la raíz, elimina los archivos de compilación del curso principal; la siguiente compilación tardará más.
 
 ---
 

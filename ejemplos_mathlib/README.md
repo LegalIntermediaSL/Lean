@@ -2,6 +2,8 @@
 
 Este proyecto independiente enseña a importar una biblioteca, reutilizar sus estructuras y buscar lemas. Usa Lean 4.36.0 y fija Mathlib al commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` de la versión `v4.36.0`, para que la configuración sea reproducible.
 
+Las dependencias están fijadas también en `lake-manifest.json`: no hace falta ejecutar `lake update` para compilar. Para ahorrar disco, descarga solo la caché de `Mathlib.Tactic.Ring` y sus dependencias, como en los comandos siguientes. Tras la verificación puedes eliminar esta carpeta `.lake/`; las fuentes del ejemplo y el manifiesto se conservan.
+
 La primera preparación necesita conexión y espacio para las dependencias y su caché. El curso principal sigue compilándose sin Mathlib.
 
 ## Preparar y comprobar
@@ -10,7 +12,7 @@ Desde la raíz del repositorio:
 
 ```bash
 cd ejemplos_mathlib
-MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+export MATHLIB_NO_CACHE_ON_UPDATE=1
 lake exe cache get Mathlib.Tactic.Ring
 lake build
 ```
